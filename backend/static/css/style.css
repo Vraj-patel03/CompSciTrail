@@ -1,0 +1,35 @@
+
+.home-hero {
+    background: #f4f7fb;
+}
+
+.home-card {
+    background: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-radius: 12px;
+    transition: transform 0.2s ease;
+}
+
+.home-card:hover {
+    transform: translateY(-4px);
+}
+
+.regional-section {
+    background: #f8fafc;
+}
+
+.region-card {
+    padding: 22px 12px;
+    text-align: center;
+    color: #1f2937;
+    font-weight: 600;
+    background: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-radius: 10px;
+    transition: background 0.2s ease;
+}
+
+.region-card:hover {
+    background: #eaf1ff;
+    color: #0d6efd;
+}

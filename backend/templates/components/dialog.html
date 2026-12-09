@@ -1,0 +1,44 @@
+
+<div class="modal fade"
+     id="{{ dialog_id }}"
+     tabindex="-1"
+     aria-labelledby="{{ dialog_id }}Label"
+     aria-hidden="true">
+
+    <div class="modal-dialog">
+        <div class="modal-content">
+
+            <div class="modal-header">
+                <h5 class="modal-title" id="{{ dialog_id }}Label">
+                    {{ dialog_title|default:'Confirmation' }}
+                </h5>
+
+                <button type="button"
+                        class="btn-close"
+                        data-bs-dismiss="modal"
+                        aria-label="Close">
+                </button>
+            </div>
+
+            <div class="modal-body">
+                {{ dialog_content|default:'Are you sure?' }}
+            </div>
+
+            <div class="modal-footer">
+                <button type="button"
+                        class="btn btn-secondary"
+                        data-bs-dismiss="modal">
+                    Cancel
+                </button>
+
+                {% if confirm_url %}
+                    <a href="{{ confirm_url }}"
+                       class="btn btn-primary">
+                        {{ confirm_label|default:'Confirm' }}
+                    </a>
+                {% endif %}
+            </div>
+
+        </div>
+    </div>
+</div>

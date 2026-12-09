@@ -1,0 +1,118 @@
+
+{% extends 'base.html' %}
+
+{% block title %}Home | CompSciTrail{% endblock %}
+
+{% block content %}
+
+<!-- Hero Section -->
+<section class="home-hero py-5">
+    <div class="container py-5">
+        <div class="row align-items-center">
+            <div class="col-lg-8">
+                <span class="badge bg-primary mb-3">
+                    Computing Science Learning Platform
+                </span>
+
+                <h1 class="display-4 fw-bold mb-3">
+                    Explore the World of Computing Science
+                </h1>
+
+                <p class="lead text-secondary mb-4">
+                    Discover computing concepts, explore learning resources,
+                    and access educational content from different regions.
+                </p>
+
+                <a href="{% url 'curriculum' %}"
+                   class="btn btn-primary btn-lg">
+                    Explore Computing Content
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Overview Section -->
+<section class="container py-5">
+    <div class="text-center mb-5">
+        <h2 class="fw-bold">Welcome to CompSciTrail</h2>
+        <p class="text-secondary">
+            A platform for exploring computing science knowledge
+            and educational resources.
+        </p>
+    </div>
+
+    <div class="row g-4">
+        <div class="col-md-4">
+            <div class="home-card h-100 p-4">
+                <h4>Learn</h4>
+                <p class="text-secondary mb-0">
+                    Explore computing science concepts and learning materials.
+                </p>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="home-card h-100 p-4">
+                <h4>Explore</h4>
+                <p class="text-secondary mb-0">
+                    Discover educational resources across different regions.
+                </p>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="home-card h-100 p-4">
+                <h4>Develop</h4>
+                <p class="text-secondary mb-0">
+                    Build your understanding of computing science step by step.
+                </p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Regional Choices -->
+<section class="regional-section py-5">
+    <div class="container">
+        <div class="mb-4">
+            <h2 class="fw-bold">Explore by Region</h2>
+            <p class="text-secondary">
+                Choose a region to explore its computing education resources.
+            </p>
+        </div>
+
+        <div class="row g-3">
+            {% for region in regions %}
+                <div class="col-6 col-md-4 col-lg-2">
+                    <a href="{% url 'curriculum' %}?region={{ region.slug }}"
+                       class="region-card d-block text-decoration-none">
+                        {{ region.name }}
+                    </a>
+                </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<!-- Computing Content -->
+<section class="container py-5">
+    <div class="row align-items-center">
+        <div class="col-lg-8">
+            <h2 class="fw-bold">Start Exploring Computing</h2>
+            <p class="text-secondary">
+                Access the curriculum section to explore computing
+                science learning content.
+            </p>
+        </div>
+
+        <div class="col-lg-4 text-lg-end">
+            <a href="{% url 'curriculum' %}"
+               class="btn btn-outline-primary btn-lg">
+                View Curriculum
+            </a>
+        </div>
+    </div>
+</section>
+
+{% endblock %}
