@@ -3,10 +3,89 @@
 {% block title %}Curriculum | CompSciTrail{% endblock %}
 
 {% block content %}
+
 <section class="container py-5">
-    <h1 class="fw-bold">Curriculum</h1>
-    <p class="text-muted">
-        Explore the computing science curriculum.
-    </p>
+
+    <!-- Page Heading -->
+    <div class="mb-5">
+        <h1 class="fw-bold">Computing Science Curriculum</h1>
+        <p class="text-muted">
+            Explore regional curriculum information and available computing courses.
+        </p>
+    </div>
+
+    <!-- Regional Curriculum -->
+    <section class="mb-5">
+        <div class="d-flex justify-content-between align-items-center flex-wrap gap-3 mb-3">
+            <div>
+                <h2 class="h4 fw-bold">Regional Curriculum</h2>
+                <p class="text-muted mb-0">Select a region to explore its curriculum.</p>
+            </div>
+
+            <form method="get">
+                <select
+                    name="region"
+                    class="form-select"
+                    onchange="this.form.submit()"
+                    aria-label="Select region"
+                >
+                    {% for region in regions %}
+                        <option
+                            value="{{ region.slug }}"
+                            {% if region.slug == selected_region.slug %}selected{% endif %}
+                        >
+                            {{ region.name }}
+                        </option>
+                    {% endfor %}
+                </select>
+            </form>
+        </div>
+
+        <div class="card border-0 shadow-sm">
+            <div class="card-body p-4">
+                <span class="badge bg-primary mb-3">
+                    {{ selected_region.name }}
+                </span>
+                <h3 class="h5 fw-bold">
+                    {{ selected_region.name }} Curriculum Overview
+                </h3>
+                <p class="text-muted mb-0">
+                    {{ selected_region.description }}
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Course List -->
+    <section>
+        <div class="mb-4">
+            <h2 class="h4 fw-bold">Available Courses</h2>
+            <p class="text-muted">
+                Explore the computing science courses available in this curriculum.
+            </p>
+        </div>
+
+        <div class="row g-4">
+            {% for course in courses %}
+                <div class="col-md-6 col-lg-4">
+                    <div class="card h-100 border-0 shadow-sm">
+                        <div class="card-body p-4">
+                            <span class="badge bg-light text-primary mb-3">
+                                {{ course.category }}
+                            </span>
+
+                            <h3 class="h5 fw-bold">{{ course.title }}</h3>
+
+                            <p class="text-muted mb-0">
+                                {{ course.description }}
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+    </section>
+
 </section>
+
 {% endblock %}
