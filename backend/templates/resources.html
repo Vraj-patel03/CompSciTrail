@@ -1,0 +1,49 @@
+{% extends 'base.html' %}
+
+{% block title %}Resource Library | CompSciTrail{% endblock %}
+
+{% block content %}
+
+<section class="container py-5">
+
+    <div class="mb-5">
+        <h1 class="fw-bold">Resource Library</h1>
+        <p class="text-muted">
+            Browse public computing science learning resources.
+        </p>
+    </div>
+
+    <div class="row g-4">
+        {% for resource in resources %}
+            <div class="col-md-6 col-lg-4">
+                <div class="card h-100 border-0 shadow-sm">
+                    <div class="card-body p-4">
+                        <span class="badge bg-primary mb-3">
+                            {{ resource.category }}
+                        </span>
+
+                        <h2 class="h5 fw-bold">
+                            {{ resource.title }}
+                        </h2>
+
+                        <p class="text-muted">
+                            {{ resource.summary }}
+                        </p>
+
+                        <a href="{% url 'resource_detail' resource.slug %}"
+                           class="btn btn-outline-primary">
+                            View Resource
+                        </a>
+                    </div>
+                </div>
+            </div>
+        {% empty %}
+            <div class="col-12">
+                <p class="text-muted">No resources are currently available.</p>
+            </div>
+        {% endfor %}
+    </div>
+
+</section>
+
+{% endblock %}

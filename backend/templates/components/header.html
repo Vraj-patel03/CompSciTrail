@@ -1,7 +1,8 @@
-
 <header class="bg-dark text-white">
     <nav class="container navbar navbar-expand-lg navbar-dark">
-        <a class="navbar-brand fw-bold" href="/">CompSciTrail</a>
+        <a class="navbar-brand fw-bold" href="{% url 'home' %}">
+            CompSciTrail
+        </a>
 
         <button class="navbar-toggler" type="button"
                 data-bs-toggle="collapse"
@@ -11,12 +12,25 @@
 
         <div class="collapse navbar-collapse" id="mainNavbar">
             <ul class="navbar-nav ms-auto">
+
                 <li class="nav-item">
-                    <a class="nav-link" href="/">Home</a>
+                    <a class="nav-link" href="{% url 'home' %}">
+                        Home
+                    </a>
                 </li>
+
                 <li class="nav-item">
-                    <a class="nav-link" href="/curriculum/">Curriculum</a>
+                    <a class="nav-link" href="{% url 'curriculum' %}">
+                        Curriculum
+                    </a>
                 </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="{% url 'resources' %}">
+                        Resources
+                    </a>
+                </li>
+
             </ul>
         </div>
     </nav>

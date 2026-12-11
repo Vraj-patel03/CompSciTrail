@@ -1,0 +1,42 @@
+
+{% extends 'base.html' %}
+
+{% block title %}{{ resource.title }} | CompSciTrail{% endblock %}
+
+{% block content %}
+
+<section class="container py-5">
+
+    <div class="mb-4">
+        <a href="{% url 'resources' %}" class="text-decoration-none">
+            &larr; Back to Resource Library
+        </a>
+    </div>
+
+    <article class="card border-0 shadow-sm">
+        <div class="card-body p-4 p-md-5">
+
+            <span class="badge bg-primary mb-3">
+                {{ resource.category }}
+            </span>
+
+            <h1 class="fw-bold mb-3">{{ resource.title }}</h1>
+
+            <p class="lead text-muted">
+                {{ resource.description }}
+            </p>
+
+            <hr class="my-4">
+
+            <h2 class="h4 fw-bold mb-3">Resource Details</h2>
+
+            <p class="text-secondary">
+                {{ resource.content }}
+            </p>
+
+        </div>
+    </article>
+
+</section>
+
+{% endblock %}
